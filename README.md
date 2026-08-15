@@ -40,7 +40,22 @@ dsh plugin --profile web add github:taobaoaz/dsh-balance-bar#main
 dsh plugin --profile web add /path/to/dsh-balance-bar
 ```
 
-bundle 插件，**重启 dsh web 生效**（bundle 层栈在启动时组合）。
+bundle 插件：**Node half（`lib/index.mjs`）与 `cordis.patch.yml` 的改动需重启 dsh web**（bundle 层栈在启动时组合）；**client half（`lib/client.js`）的改动通常会被 dsh-client-hmr 的 stat-poll 检测到 hash 变化而自动热重载**，无需重启（个别情况刷新页面即可）。
+
+## 官方机制对照
+
+本插件只使用官方公开机制，未 patch 任何内部实现：
+
+| 机制 | 用法 | 官方文档包 |
+|---|---|---|
+| profile bundle | `dsh.bundle.patch` 指向 `cordis.patch.yml`，内含一行 `insert`（`id` + `name`） | `@deepseek-ai/dsh-app-boot` |
+| client 发现 | `dsh.client`（`platform: 'web'` + `inject` 图边）+ `exports["./client"]` | `@deepseek-ai/dsh-client-modules` |
+| client 格式 | 手写 `window.__ModuleLoader__.load({id, factory})`，副作用全部在 factory 闭包内 | `@deepseek-ai/dsh-client-modules` |
+| UI 插槽 | `ctx.slots.inject('conversation.input.right', …)` + `slots.register`（list 条目，`label` 支持 thunk） | `@deepseek-ai/dsh-client-ui-slots` / `dsh-client-runtime` |
+| HTTP 路由 | `ctx.webServer.register({kind: 'prefix', …})`，返回 disposer 随 fiber 释放 | `@deepseek-ai/dsh-host-webserver` |
+| 凭据 | ref 为 POSIX 环境变量形状（CredentialRef），按操作现解析、不缓存凭据本体 | `@deepseek-ai/dsh-credentials` |
+
+凭据解析分层：环境变量 → `ctx.credentials` 服务 → `$DSH_HOME/.credentials.yaml`。
 
 ## 结构
 
@@ -51,8 +66,6 @@ bundle 插件，**重启 dsh web 生效**（bundle 层栈在启动时组合）�
 │   └── client.js      # client half：药丸 + 弹层（手写 ModuleLoader 格式，零构建）
 └── package.json       # dsh.bundle + dsh.client 声明
 ```
-
-凭据解析分层：环境变量 → `ctx.credentials` 服务 → `$DSH_HOME/.credentials.yaml`。
 
 ## License
 

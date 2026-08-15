@@ -1,9 +1,17 @@
 {
   "name": "@dsh-external/balance-bar",
   "description": "额度/余额条：模型选择旁药丸 + 弹层，kimi-coding 显示 5小时/周/月额度条，deepseek/moonshot 显示余额",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "private": true,
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/taobaoaz/dsh-balance-bar.git"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "lib/"
+  ],
   "type": "module",
   "main": "lib/index.mjs",
   "exports": {
@@ -27,7 +35,9 @@
     }
   },
   "peerDependencies": {
-    "cordis": "^4.0.0-rc.7",
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/dsh-client-runtime": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-client-ui-slots": "^0.1.0-rc.6",
     "react": "^18.2.0"
   }
 }
