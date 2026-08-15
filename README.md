@@ -20,8 +20,13 @@
 | Kimi For Coding | `KIMI_CODING_API_KEY` | `GET https://api.kimi.com/coding/v1/usages` | 额度条（quota） |
 | DeepSeek | `DEEPSEEK_API_KEY` | `GET {baseURL}/user/balance` | 余额（balance） |
 | Kimi 开放平台 | `MOONSHOT_API_KEY` 或 `KIMI_API_KEY` | `GET /v1/users/me/balance` | 余额（balance） |
+| GLM Coding Plan（z.ai） | `ZAI_API_KEY` | `GET /api/monitor/usage/quota/limit` | 额度条（quota，实验性解析） |
+| OpenRouter | `OPENROUTER_API_KEY` | `GET /api/v1/auth/key` | 额度条（有上限）或累计用量（无上限） |
+| SiliconFlow 硅基流动 | `SILICONFLOW_API_KEY` | `GET /v1/user/info` | 余额（balance） |
 
-baseURL 覆盖：`KIMI_CODING_BASE_URL` / `DEEPSEEK_BASE_URL` / `MOONSHOT_BASE_URL`。
+> OpenAI / Anthropic / 智谱 / 火山方舟等平台没有 key 制的余额查询 API，无法接入。
+
+baseURL 覆盖：`KIMI_CODING_BASE_URL` / `DEEPSEEK_BASE_URL` / `MOONSHOT_BASE_URL` / `ZAI_BASE_URL` / `OPENROUTER_BASE_URL` / `SILICONFLOW_BASE_URL`。
 
 ## 安装
 
