@@ -1,4 +1,4 @@
-# 余额条 bundle：向组合挂 balance-bar（Node half 查 DeepSeek /user/balance）
+# 余额条 bundle：向组合挂 balance-bar（Node half 统一查询多提供方额度/余额）
 - insert:
     - id: balance-bar
       name: '@dsh-external/balance-bar'
