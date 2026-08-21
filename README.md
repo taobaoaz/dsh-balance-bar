@@ -55,7 +55,7 @@ bundle 插件：**Node half（`lib/index.mjs`）与 `cordis.patch.yml` 的改动
 | HTTP 路由 | `ctx.webServer.register({kind: 'prefix', …})`，返回 disposer 随 fiber 释放 | `@deepseek-ai/dsh-host-webserver` |
 | 凭据 | ref 为 POSIX 环境变量形状（CredentialRef），按操作现解析、不缓存凭据本体 | `@deepseek-ai/dsh-credentials` |
 
-凭据解析分层：环境变量 → `ctx.credentials` 服务 → `$DSH_HOME/.credentials.yaml`。
+凭据解析分层：环境变量 → `ctx.credentials` 服务（已声明 `inject`）→ `$DSH_HOME/.credentials.yaml`（兼容 version 1 的 `refs:` 嵌套布局与迁移前的扁平布局）。
 
 ## 结构
 
