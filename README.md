@@ -67,6 +67,11 @@ bundle 插件：**Node half（`lib/index.mjs`）与 `cordis.patch.yml` 的改动
 └── package.json       # dsh.bundle + dsh.client 声明
 ```
 
-## License
+## 许可证
 
-[MITNC-1.0](LICENSE) (MIT + NO CLAUDE License, SPDX: `LicenseRef-MITNC-1.0`) — source-available (non-OSI) license excluding Anthropic, PBC, its affiliates, crawlers, and training/evaluation pipelines; under Section 2(c), independent users may continue using their own chosen tools.
+本项目采用 [MITNC-1.0](LICENSE)（SPDX: `LicenseRef-MITNC-1.0`）协议，属于非 OSI 认证的 source-available 协议。
+
+- 在保留宽松使用、修改与分发权限的同时，明确排除 Anthropic PBC 及其关联方、爬虫以及训练/评测管线对本项目代码的授权。
+- 根据协议第 2(c) 条，普通开发者和最终用户仍可正常使用自己选择的工具（包括 Claude 等）运行或开发本项目。
+
+完整条款见仓库根目录的 [LICENSE](LICENSE) 文件。
