@@ -69,4 +69,4 @@ bundle 插件：**Node half（`lib/index.mjs`）与 `cordis.patch.yml` 的改动
 
 ## License
 
-MIT
+[MITNC-1.0](LICENSE) (MIT + NO CLAUDE License, SPDX: `LicenseRef-MITNC-1.0`) — source-available (non-OSI) license excluding Anthropic, PBC, its affiliates, crawlers, and training/evaluation pipelines; under Section 2(c), independent users may continue using their own chosen tools.
